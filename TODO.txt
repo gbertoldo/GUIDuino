@@ -1,0 +1,5 @@
+Separar os elementos da tela principal em módulos independentes
+Testes de eficiência do PSerial e dos canais de comunicação
+
+Teste de perda de conexão
+Teste de porta ocupada
