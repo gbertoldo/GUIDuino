@@ -43,37 +43,46 @@ class wxPlotPanel(wx.Panel):
     self.ymin = 0
     self.xmax = 1
     self.ymax = 1
-    self.expansionFactor = 0.25
+    self.expansionFactor = 0.15
+
+  def getLimits(self, x, xmin, xmax, expansionFator):
+    xmin1 = np.min(x)
+    xmax1 = np.max(x)
+    dx = xmax-xmin
+
+    xrefA = xmax-2*expansionFator*dx
+    xrefB = xmax-expansionFator*dx
+    xrefC = xmax-0.5*expansionFator*dx
+    xrefD = xmax
+    xrefE = xmax+expansionFator*dx
+    xrefF = xmax+2*expansionFator*dx
+    if (xmax1>xrefF) or (xmax1<xrefA):
+      xmax=xmax1
+    elif xmax1 < xrefB:
+      xmax = xrefC
+    elif xmax1 > xrefD:
+      xmax = xrefE
+
+    xrefA = xmin+2*expansionFator*dx
+    xrefB = xmin+expansionFator*dx
+    xrefC = xmin+0.5*expansionFator*dx
+    xrefD = xmin
+    xrefE = xmin-expansionFator*dx
+    xrefF = xmin-2*expansionFator*dx
+    if (xmin1<xrefF) or (xmin1>xrefA):
+      xmin=xmin1
+    elif xmin1 > xrefB:
+      xmin = xrefC
+    elif xmin1 < xrefD:
+      xmin = xrefE
+
+    return [xmin,xmax]
 
   def draw(self, x, y):
 
     if x.size > 0:
-      xmin = np.min(x)
-      xmax = np.max(x)
-      ymin = np.min(y)
-      ymax = np.max(y)
-      dx = xmax-xmin
-      dy = ymax-ymin
-
-      if xmax + dx * self.expansionFactor < self.xmax:
-        self.xmax  = xmax + dx * self.expansionFactor*0.01
-      elif xmax > self.xmax:
-        self.xmax = xmax + dx * self.expansionFactor
-
-      if ymax + dy * self.expansionFactor < self.ymax:
-        self.ymax  = ymax + dy * self.expansionFactor*0.01
-      elif ymax > self.ymax:
-        self.ymax = ymax + dy * self.expansionFactor
-
-      if xmin > self.xmin + dx * self.expansionFactor:
-        self.xmin = xmin - dx * self.expansionFactor*0.01
-      elif xmin < self.xmin:
-        self.xmin = xmin - dx * self.expansionFactor 
-
-      if ymin > self.ymin + dy * self.expansionFactor:
-        self.ymin = ymin - dy * self.expansionFactor*0.01
-      elif ymin < self.ymin:
-        self.ymin = ymin - dy * (1+self.expansionFactor) 
+      [self.xmin,self.xmax] = self.getLimits(x, self.xmin, self.xmax, self.expansionFactor)
+      [self.ymin,self.ymax] = self.getLimits(y, self.ymin, self.ymax, self.expansionFactor)
 
       self.axes.set_xlim(self.xmin,self.xmax)
       self.axes.set_ylim(self.ymin,self.ymax)

@@ -11,7 +11,7 @@ import PlotPanels
 import wx.stc as stc
 import sys
 
-APP_VERSION_STRING="v.1.0.2"
+APP_VERSION_STRING="v.1.0.3"
 
 def resource_path(relative_path):
     """ Get absolute path to resource, works for dev and for PyInstaller """
